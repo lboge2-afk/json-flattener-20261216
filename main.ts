@@ -255,7 +255,7 @@ const commas = ','.repeat(n);
 const sparse = n > 160;
 for (let r = 0; r < rowCells.length; r++) {
   const cells = rowCells[r];
-  if (sparse) {
+  if (sparse && cells.length < n) {
     const pairs = [];
     for (let k = 0; k < cells.length; k += 2) pairs.push(pos[cells[k]], cells[k + 1]);
     for (let k = 2; k < pairs.length; k += 2) {
